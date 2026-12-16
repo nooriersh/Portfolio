@@ -1,0 +1,386 @@
+
+/* ========================================
+   INTERACTIVE DIGITAL EDITORIAL
+   Expanded Global Design Tokens
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   LIGHT THEME
+======================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Base colours */
+  --color-black: #101010;
+  --color-white: #FFFFFF;
+  --color-off-white: #F4F3EF;
+
+  /* Main accent palette */
+  --color-cobalt: #3157FF;
+  --color-coral: #FF5948;
+  --color-yellow: #E9DF4A;
+  --color-violet: #8A63F6;
+  --color-teal: #20BFA9;
+  --color-pink: #F08AB8;
+  --color-orange: #FF9B42;
+  --color-lime: #A4C96B;
+
+  /* Accent aliases */
+  --accent: var(--color-cobalt);
+  --accent-hover: #2346D8;
+  --accent-soft: #EEE8F2;
+
+  /* Shared aliases used by older page styles */
+  --page-bg: var(--background);
+  --page-text: var(--text-primary);
+  --page-accent: #967DA9;
+  --navbar-bg: var(--background);
+  --navbar-text: var(--text-primary);
+  --navbar-border: var(--border);
+
+  /* Compatibility aliases for older page styles still present in the bundle. */
+  --background-color: var(--background);
+  --surface-color: var(--surface);
+  --border-color: var(--border);
+  --studio-bg: var(--background);
+  --studio-paper: var(--surface);
+  --studio-text: var(--text-primary);
+  --studio-muted: var(--text-secondary);
+  --studio-border: var(--border);
+  --studio-accent-soft: var(--accent-soft);
+
+  --accent-coral: var(--color-coral);
+  --accent-violet: var(--color-violet);
+  --accent-teal: var(--color-teal);
+  --accent-pink: var(--color-pink);
+  --accent-orange: var(--color-orange);
+  --accent-yellow: var(--color-yellow);
+  --accent-lime: var(--color-lime);
+
+  /* Soft colour backgrounds */
+  --color-blue-soft: #E8ECFF;
+  --color-coral-soft: #FFF0EC;
+  --color-violet-soft: #F0EBFF;
+  --color-teal-soft: #E4F7F3;
+  --color-pink-soft: #FCEBF3;
+  --color-yellow-soft: #F8F4D8;
+  --color-orange-soft: #FFF0DF;
+  --color-lime-soft: #EFF5E3;
+
+  /* Theme colours */
+  --background: var(--color-off-white);
+  --surface: var(--color-white);
+  --surface-alt: #EAE9E4;
+
+  /* Text */
+  --text-primary: var(--color-black);
+  --text-secondary: #666666;
+  --text-muted: #898989;
+
+  /* Borders */
+  --border: #D9D8D2;
+  --border-thin: 1px solid var(--border);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Layout */
+  --content-width: 1440px;
+  --page-gutter: clamp(20px, 6vw, 100px);
+  --section-space: clamp(80px, 10vw, 150px);
+  --section-spacing: 80px;
+  --card-spacing: 24px;
+  --content-spacing: 32px;
+  --card-padding: 28px;
+
+  /* Borders and effects */
+  --radius-small: 2px;
+  --radius-medium: 6px;
+
+  /* Motion */
+  --transition-fast: 160ms ease;
+  --transition-normal: 280ms ease;
+  --transition-slow: 500ms ease;
+}
+
+/* Accent colour variants — coordinated portfolio palette */
+:root[data-accent="lavender"] {
+  --accent: #967DA9;
+  --accent-hover: #80678F;
+  --accent-soft: #EEE8F2;
+  --page-accent: #967DA9;
+}
+
+:root[data-accent="mauve"] {
+  --accent: #A17B8F;
+  --accent-hover: #896578;
+  --accent-soft: #F1E8ED;
+  --page-accent: #A17B8F;
+}
+
+:root[data-accent="sage"] {
+  --accent: #82927A;
+  --accent-hover: #697C61;
+  --accent-soft: #E9EEE6;
+  --page-accent: #82927A;
+}
+
+:root[data-accent="rose"] {
+  --accent: #BE8C91;
+  --accent-hover: #A8747A;
+  --accent-soft: #F5EAEB;
+  --page-accent: #BE8C91;
+}
+
+:root[data-accent="blue"] {
+  --accent: #718BA5;
+  --accent-hover: #58748F;
+  --accent-soft: #E8EEF4;
+  --page-accent: #718BA5;
+}
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #101010;
+  --surface: #191919;
+  --surface-alt: #222222;
+
+  --text-primary: #F4F3EF;
+  --text-secondary: #B8B8B8;
+  --text-muted: #858585;
+
+  --border: #353535;
+  --page-bg: var(--background);
+  --page-text: var(--text-primary);
+
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, #101010);
+
+  /* Soft colours adapted for dark mode */
+  --color-blue-soft: #222C50;
+  --color-coral-soft: #3D2522;
+  --color-violet-soft: #2E2544;
+  --color-teal-soft: #1D3531;
+  --color-pink-soft: #3B2631;
+  --color-yellow-soft: #39351F;
+  --color-orange-soft: #3B2C1E;
+  --color-lime-soft: #2D3522;
+}
+
+/* Dark theme keeps the chosen accent while improving contrast. */
+:root[data-theme="dark"][data-accent="lavender"] { --accent: #C3ADD0; --accent-hover: #D7C7DF; --page-accent: #C3ADD0; --accent-soft: #342B3A; }
+:root[data-theme="dark"][data-accent="mauve"] { --accent: #D0A8BA; --accent-hover: #E0C0CD; --page-accent: #D0A8BA; --accent-soft: #392B32; }
+:root[data-theme="dark"][data-accent="sage"] { --accent: #B2C5A7; --accent-hover: #C8D7C0; --page-accent: #B2C5A7; --accent-soft: #2C3529; }
+:root[data-theme="dark"][data-accent="rose"] { --accent: #DDAEB2; --accent-hover: #EAC6C9; --page-accent: #DDAEB2; --accent-soft: #392B2D; }
+:root[data-theme="dark"][data-accent="blue"] { --accent: #A9C0D8; --accent-hover: #C4D5E6; --page-accent: #A9C0D8; --accent-soft: #293440; }
+
+/* ========================================
+   GLOBAL FOUNDATION======================================== */
+
+:root[data-layout="comfortable"] {
+  --section-spacing: 80px;
+  --card-spacing: 24px;
+  --content-spacing: 32px;
+  --card-padding: 28px;
+}
+
+:root[data-layout="compact"] {
+  --section-spacing: 48px;
+  --card-spacing: 14px;
+  --content-spacing: 20px;
+  --card-padding: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  background: var(--background);
+  transition: font-size var(--transition-normal);
+}
+
+:root[data-font-size="small"] {
+  font-size: 14px;
+}
+
+:root[data-font-size="default"] {
+  font-size: 16px;
+}
+
+:root[data-font-size="large"] {
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition:
+    background-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  color: var(--color-white);
+  background: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* ========================================
+   COLOUR UTILITY CLASSES
+======================================== */
+
+.accent-cobalt,
+.accent-coral {
+  color: var(--accent);
+}
+
+.accent-violet {
+  color: var(--color-violet);
+}
+
+.accent-teal {
+  color: var(--color-teal);
+}
+
+.accent-pink {
+  color: var(--color-pink);
+}
+
+.accent-orange {
+  color: var(--color-orange);
+}
+
+.accent-yellow {
+  color: var(--color-yellow);
+}
+
+.accent-lime {
+  color: var(--color-lime);
+}
+
+/* ========================================
+   BACKGROUND UTILITY CLASSES
+======================================== */
+
+.bg-cobalt {
+  background: var(--color-blue-soft);
+}
+
+.bg-coral {
+  background: var(--color-coral-soft);
+}
+
+.bg-violet {
+  background: var(--color-violet-soft);
+}
+
+.bg-teal {
+  background: var(--color-teal-soft);
+}
+
+.bg-pink {
+  background: var(--color-pink-soft);
+}
+
+.bg-yellow {
+  background: var(--color-yellow-soft);
+}
+
+.bg-orange {
+  background: var(--color-orange-soft);
+}
+
+.bg-lime {
+  background: var(--color-lime-soft);
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+:root[data-layout] .showcase-card,
+:root[data-layout] .skill-card,
+:root[data-layout] .certificate-card {
+  padding: var(--card-padding);
+}
+
+:root[data-layout] .project-list,
+:root[data-layout] .skills-grid,
+:root[data-layout] .certificates-grid {
+  gap: var(--card-spacing);
+}
+
+.not-found-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.8px;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.not-found-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

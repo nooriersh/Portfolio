@@ -1,0 +1,398 @@
+
+.changelog-page {
+  min-height: 100vh;
+  padding: 64px var(--page-gutter) 90px;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.changelog-hero,
+.changelog-content,
+.changelog-ending {
+  max-width: 1100px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.changelog-eyebrow,
+.changelog-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 1.4px;
+}
+
+.changelog-hero h1 {
+  margin: 35px 0 20px;
+  font-family: var(--font-display);
+  font-size: clamp(3.625rem, 10vw, 7.8125rem);
+  line-height: 0.94;
+  letter-spacing: -0.048em;
+  animation: changelog-rise 700ms ease both;
+}
+
+.changelog-hero h1 span {
+  color: var(--accent);
+}
+
+.changelog-hero > p {
+  max-width: 520px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* Release summary */
+.changelog-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 70px;
+  margin-top: 55px;
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.changelog-summary div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.changelog-summary strong {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+}
+
+.changelog-summary span {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 1px;
+}
+
+/* Section heading */
+.changelog-content {
+  padding-top: 100px;
+}
+
+.changelog-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.changelog-section-heading h2 {
+  margin: 13px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 5vw, 3.4375rem);
+  letter-spacing: -0.04em;
+}
+
+.changelog-section-heading > p {
+  max-width: 270px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+/* Category filters */
+.changelog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 45px;
+}
+
+.changelog-filters button {
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.changelog-filters button:hover,
+.changelog-filters button.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Timeline */
+.changelog-timeline {
+  position: relative;
+  border-top: 1px solid var(--border);
+}
+
+.changelog-timeline::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 9px;
+  width: 1px;
+  background: var(--border);
+  content: '';
+}
+
+.changelog-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 28px;
+  padding: 35px 0 40px;
+  border-bottom: 1px solid var(--border);
+  animation: changelog-rise 500ms ease both;
+}
+
+/* Individual release colours */
+.changelog-entry.blue {
+  --entry-color: #3157FF;
+}
+
+.changelog-entry.coral {
+  --entry-color: #FF5948;
+}
+
+.changelog-entry.yellow {
+  --entry-color: #C3A900;
+}
+
+.changelog-entry.violet {
+  --entry-color: #8A63F6;
+}
+
+/* Timeline marker */
+.changelog-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+}
+
+.changelog-marker span {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--entry-color);
+  border-radius: 50%;
+  background: var(--background);
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.changelog-entry:hover .changelog-marker span {
+  transform: scale(1.4);
+  background: var(--entry-color);
+}
+
+/* Version and date */
+.changelog-entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.changelog-version {
+  color: var(--entry-color);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 1px;
+}
+
+.changelog-date {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+}
+
+/* Expandable entry */
+.changelog-entry-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.changelog-category {
+  color: var(--entry-color);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 1.2px;
+}
+
+.changelog-entry-toggle h3 {
+  margin: 9px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4375rem, 3vw, 2rem);
+  letter-spacing: -0.8px;
+  transition: color 200ms ease;
+}
+
+.changelog-entry-toggle:hover h3 {
+  color: var(--entry-color);
+}
+
+.changelog-expand-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--entry-color);
+  color: var(--entry-color);
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.changelog-entry-toggle:hover .changelog-expand-icon {
+  transform: rotate(90deg);
+  background: var(--entry-color);
+  color: #FFFFFF;
+}
+
+/* Description */
+.changelog-description {
+  max-width: 650px;
+  margin: 13px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+/* Expanded details */
+.changelog-details {
+  margin-top: 25px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border-left: 3px solid var(--entry-color);
+  animation: changelog-rise 300ms ease both;
+}
+
+.changelog-details > span {
+  color: var(--entry-color);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 1px;
+}
+
+.changelog-details ul {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding-left: 18px;
+}
+
+.changelog-details li {
+  padding-left: 5px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.changelog-details li::marker {
+  color: var(--entry-color);
+}
+
+/* Ending section */
+.changelog-ending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120px 20px 30px;
+  text-align: center;
+  color: var(--color-violet);
+}
+
+.changelog-ending h2 {
+  margin: 22px 0 10px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.6875rem, 4vw, 2.6875rem);
+  letter-spacing: -1.5px;
+}
+
+.changelog-ending p {
+  max-width: 430px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.changelog-ending span {
+  margin-top: 25px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 1px;
+}
+
+/* Animations */
+@keyframes changelog-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .changelog-page {
+    padding-top: 120px;
+  }
+
+  .changelog-hero h1 {
+    letter-spacing: -0.045em;
+  }
+
+  .changelog-summary {
+    gap: 30px;
+  }
+
+  .changelog-section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .changelog-entry {
+    gap: 17px;
+  }
+
+  .changelog-details {
+    padding: 17px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .changelog-page *,
+  .changelog-page *::before,
+  .changelog-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
